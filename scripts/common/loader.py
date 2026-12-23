@@ -126,7 +126,8 @@ def loadForcierData(file, dir_path=None):
     df = pd.read_csv(os.path.join(dir_path, f"{file}.csv"), index_col=0).dropna()
     df.columns = ['ConExp', 'ConExp_SE', 'RegExp', 'RegExp_SE']
     df = df[['ConExp', 'RegExp']]
-    df = 10**df
+    # Forcier et al. report natural logs, unlike the log10 values in Kuo and Chen.
+    df = np.exp(df)
     return df
 
 

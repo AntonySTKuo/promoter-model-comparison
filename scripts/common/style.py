@@ -63,8 +63,8 @@ SCATTER_SETUP = {
 
 SCATTER_SETUP_DEFAULT = (12, 0.6)
 
-# The CRP panels span far more decades than the default sci_ticks layout reads
-# well at, so they place ticks explicitly. Each entry is
+# The CRP panels use expression units below 1, unlike every other dataset, so
+# they place ticks explicitly. Each entry is
 #     (xticks, x_labelled, yticks, y_labelled)
 # where the *_labelled sets pick which ticks actually get a 10^n label; the
 # remaining ticks are drawn unlabelled. Datasets absent from SELECTIVE_TICKS
@@ -72,11 +72,11 @@ SCATTER_SETUP_DEFAULT = (12, 0.6)
 CRP_REPRESSOR_TFS = {'Fig2_CRP_repressor'}
 CRP_ACTIVATOR_TFS = {'Fig5_CRP_-61.5', 'Fig5_CRP_-71.5', 'Fig9_CRP_-41.5'}
 
-_CRP_ACTIVATOR_TICKS = (tuple(range(-6, 4)), {-6, -4, -2, 0, 2},
-                        tuple(range(0, 7)),  {0, 2, 4, 6})
+_CRP_ACTIVATOR_TICKS = (tuple(range(-3, 2)), {-3, -2, -1, 0, 1},
+                        tuple(range(0, 4)),  {0, 1, 2, 3})
 
-_CRP_REPRESSOR_TICKS = (tuple(range(-6, 3)), {-6, -4, -2, 0, 2},
-                        tuple(range(-4, 2)), {-4, -2, 0})
+_CRP_REPRESSOR_TICKS = (tuple(range(-3, 2)), {-3, -2, -1, 0, 1},
+                        tuple(range(-2, 1)), {-2, -1, 0})
 
 SELECTIVE_TICKS = {
     **{tf: _CRP_ACTIVATOR_TICKS for tf in CRP_ACTIVATOR_TFS},
@@ -127,7 +127,7 @@ REPRESSOR_LIMITS = {
     'MngR(MngRp)'           : (1.1,  2.8, -1.1, 0.3),  # original = (1.1,  4.5, -2.7, 1.2)
     'PdhR'                  : (1.1,  4.5, -2.7, 0.6),  # original = (1.1,  4.5, -2.7, 1.2)
     'UlaR'                  : (1.1,  2.5, -0.8, 0.2),  # original = (1.1,  4.5, -2.7, 1.2)
-    'Fig2_CRP_repressor'    : (-6.8, 2.6, -4.3, 0.9),  # original = (-6.8, 2.6, -4.3, 1.9)
+    'Fig2_CRP_repressor'    : (-3.0, 1.2, -1.9, 0.4),
     }
 
 ACTIVATOR_LIMITS = {
@@ -142,9 +142,9 @@ ACTIVATOR_LIMITS = {
     'SoxS(FldAp)'           : (1.01, 4.8, -0.3, 2.3),  # original = (1.01, 4.8, -0.3, 2.8)
     'Fig2_AraC'             : (0.5,  5.3, -0.4, 3.2),
     'Fig2_LasR'             : (0.2,  5.4, -0.3, 3.2),
-    'Fig5_CRP_-61.5'        : (-6.9, 3.4, -0.5, 7.5),
-    'Fig5_CRP_-71.5'        : (-6.9, 3.4, -0.5, 6.5),
-    'Fig9_CRP_-41.5'        : (-6.9, 3.4, -0.5, 6.5),
+    'Fig5_CRP_-61.5'        : (-3.0, 1.5, -0.2, 3.3),
+    'Fig5_CRP_-71.5'        : (-3.0, 1.5, -0.2, 2.8),
+    'Fig9_CRP_-41.5'        : (-3.0, 1.5, -0.2, 2.8),
     }
 
 LIMITS = {**REPRESSOR_LIMITS, **ACTIVATOR_LIMITS}
@@ -221,7 +221,7 @@ BASAL_YLIMS = {
     'MngR(MngRp)'          : (  1.35,  2.72),   # DS15
     'PdhR'                 : (  1.03,  4.72),   # DS16
     'UlaR'                 : (  1.39,  2.38),   # DS17
-    'Fig2_CRP_repressor'   : ( -7.12,  2.55),   # DS27
+    'Fig2_CRP_repressor'   : ( -3.20,  1.48),   # DS27
     'LuxR'                 : (  0.30,  3.11),   # DS02
     'CueR'                 : ( -0.00,  3.24),   # DS03
     'CpxR(DL5p)_Arabinose' : (  1.10,  4.51),   # DS18
@@ -233,9 +233,9 @@ BASAL_YLIMS = {
     'SoxS(FldAp)'          : (  1.00,  3.81),   # DS24
     'Fig2_AraC'            : (  0.55,  5.57),   # DS25
     'Fig2_LasR'            : (  0.55,  5.72),   # DS26
-    'Fig5_CRP_-61.5'       : ( -6.75,  3.96),   # DS28
-    'Fig5_CRP_-71.5'       : ( -6.79,  3.79),   # DS29
-    'Fig9_CRP_-41.5'       : ( -7.01,  3.98),   # DS30
+    'Fig5_CRP_-61.5'       : ( -2.98,  1.77),   # DS28
+    'Fig5_CRP_-71.5'       : ( -3.00,  1.72),   # DS29
+    'Fig9_CRP_-41.5'       : ( -3.13,  1.84),   # DS30
     }
 
 FC_YLIMS = {
@@ -254,7 +254,7 @@ FC_YLIMS = {
     'MngR(MngRp)'          : ( -1.20,  0.26),   # DS15
     'PdhR'                 : ( -2.81,  0.50),   # DS16
     'UlaR'                 : ( -0.80,  0.21),   # DS17
-    'Fig2_CRP_repressor'   : ( -4.42,  0.99),   # DS27
+    'Fig2_CRP_repressor'   : ( -1.92,  0.43),   # DS27
     'LuxR'                 : ( -0.39,  2.35),   # DS02
     'CueR'                 : ( -0.39,  2.21),   # DS03
     'CpxR(DL5p)_Arabinose' : ( -0.39,  2.35),   # DS18
@@ -266,9 +266,9 @@ FC_YLIMS = {
     'SoxS(FldAp)'          : ( -0.39,  2.21),   # DS24
     'Fig2_AraC'            : ( -0.54,  2.99),   # DS25
     'Fig2_LasR'            : ( -0.53,  2.98),   # DS26
-    'Fig5_CRP_-61.5'       : ( -1.20,  6.80),   # DS28
-    'Fig5_CRP_-71.5'       : ( -1.05,  5.95),   # DS29
-    'Fig9_CRP_-41.5'       : ( -1.05,  5.95),   # DS30
+    'Fig5_CRP_-61.5'       : ( -0.52,  2.95),   # DS28
+    'Fig5_CRP_-71.5'       : ( -0.46,  2.58),   # DS29
+    'Fig9_CRP_-41.5'       : ( -0.46,  2.58),   # DS30
     }
 
 

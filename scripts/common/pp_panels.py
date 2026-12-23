@@ -249,9 +249,9 @@ TICK_LABEL_SIZE = 5
 # per decade collides; thin them to at most this many.
 X_MAX_LABELS = 5
 
-# The CRP datasets (DS27-DS30) span ~10 decades of expression, and their fold
-# change spans up to 8; a label at every decade crowds together, so label only
-# the even exponents (10^0, 10^2, ...). Reuses the CRP TF sets from
+# The CRP datasets (DS27-DS30) span ~5 decades of expression; a label at every
+# decade crowds together, so label only the odd exponents (10^-1, 10^1, ...),
+# as for AraC and LasR. Reuses the CRP TF sets from
 # common.style rather than listing the four dataset keys again.
 CRP_TFS = CRP_REPRESSOR_TFS | CRP_ACTIVATOR_TFS
 
@@ -260,13 +260,13 @@ CRP_TFS = CRP_REPRESSOR_TFS | CRP_ACTIVATOR_TFS
 # far more decades between r0 and r_max than a panel can label one by one.
 # Datasets absent from this table keep a label on every decade.
 EXPRESSION_Y_TICK_STEPS = {
-    **{tf: (2, 0) for tf in CRP_TFS},           # CRP, ~10 decades: 10^(2n)
+    **{tf: (2, 1) for tf in CRP_TFS},           # CRP, ~5 decades: 10^(2n-1)
     'Fig2_AraC': (2, 1),                        # AraC / LasR, ~5: 10^(2n-1)
     'Fig2_LasR': (2, 1),
     }
 
-# Same, for a fold-change panel. Only the CRP datasets need it there.
-FC_Y_TICK_STEPS = {tf: (2, 0) for tf in CRP_TFS}
+# Same, for a fold-change panel. No dataset currently needs it there.
+FC_Y_TICK_STEPS = {}
 
 
 def thin_x_labels(ax, max_labels=X_MAX_LABELS):
